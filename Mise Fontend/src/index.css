@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-tint: var(--tint);
+  --shadow-soft: 6px 6px 14px var(--shade), -5px -5px 13px var(--light);
+  --shadow-small: 3px 3px 7px var(--shade), -3px -3px 7px var(--light);
+  --shadow-inset: inset 3px 3px 7px var(--shade), inset -3px -3px 8px var(--light);
+  --animate-soft-enter: soft-enter 200ms cubic-bezier(.2,.75,.25,1) both;
+  --animate-success-pop: success-pop 360ms cubic-bezier(.2,.8,.22,1.15) both;
+  --animate-success-draw: success-draw 380ms 110ms ease-out both;
+}
+
+@keyframes soft-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes success-pop {
+  from { opacity: 0; transform: scale(.78); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes success-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@layer base {
+  :root {
+    --base: #e9edf3;
+    --panel: #edf0f6;
+    --ink: #273247;
+    --muted: #56647a;
+    --line: #d4dce8;
+    --brand: #4e60bb;
+    --tint: #e0e5f8;
+    --shade: #d0d6e1;
+    --light: #faffff;
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --base: #202633;
+    --panel: #252d3b;
+    --ink: #edf1f8;
+    --muted: #a1aec2;
+    --line: #384456;
+    --brand: #a5b1ff;
+    --tint: #333e61;
+    --shade: #171d27;
+    --light: #303b4c;
+  }
+  body { background: var(--base); color: var(--ink); font-size: 14px; }
+  button:not(:disabled), select { cursor: pointer; }
+  dialog::backdrop { background: #151c306b; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

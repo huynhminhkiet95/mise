@@ -1,0 +1,10 @@
+{
+  "description": "A restaurant SaaS platform for owners and staff to manage QR ordering, menus, orders, tables, analytics, subscriptions, and daily operations in one place.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
